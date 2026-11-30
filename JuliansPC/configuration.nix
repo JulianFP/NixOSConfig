@@ -13,47 +13,36 @@
   ];
 
   # -- Networking --
-  /*
-    networking = {
-      useDHCP = false; # overwrite default. See networkd config below
-      enableIPv6 = true;
-      interfaces."enp14s0".wakeOnLan.enable = true; # enable wake-on-lan
+  #direct p2p ethernet link to backupServerOffsite. Only used to reach each other, so no gateway (no internet access through it).
+  #It is needed so that backupServerOffsite can send WOL packets to JuliansPC and so that JuliansPC can reach backupServerOffsites tang server (for ssd decryption) and ssh into it, even if backupServerOffsite has no wifi connection yet
+  networking = {
+    useDHCP = false; # overwrite default. See networkd config below
+    interfaces."enp14s0".wakeOnLan.enable = true; # enable wake-on-lan
 
-      #manage main lan interface through systemd-networkd instead of networkmanager so that it is declarative and also available in initrd
-      networkmanager.unmanaged = [ "enp14s0" ];
+    #manage the p2p interface through systemd-networkd instead of networkmanager so that it is declarative and also available in initrd
+    networkmanager.unmanaged = [ "enp14s0" ];
+  };
+
+  systemd.network = {
+    enable = true;
+    networks."10-enp" = {
+      name = "enp14s0";
+      DHCP = "no";
+      address = [
+        "10.100.0.0/31"
+      ];
+      #deliberately no gateway and no dns, see comment above
     };
+  };
 
+  #add networking to initrd so that clevis can reach the tang server on backupServerOffsite during boot
+  boot.initrd = {
+    availableKernelModules = [ "r8169" ];
     systemd.network = {
       enable = true;
-      networks."10-enp" = {
-        name = "enp14s0";
-        DHCP = "no";
-        networkConfig.IPv6AcceptRA = true;
-        address = [
-          "192.168.10.35/24"
-        ];
-        gateway = [
-          "192.168.10.1"
-        ];
-        dns = [
-          "1.1.1.1"
-          "1.0.0.1"
-          "2606:4700:4700::1111"
-          "2606:4700:4700::1001"
-        ];
-        linkConfig.RequiredForOnline = "routable";
-      };
+      networks = config.systemd.network.networks;
     };
-
-    #add networking to initrd
-    boot.initrd = {
-      availableKernelModules = [ "r8169" ];
-      systemd.network = {
-        enable = true;
-        networks = config.systemd.network.networks;
-      };
-    };
-  */
+  };
 
   # Star Citizen stuff
   /*

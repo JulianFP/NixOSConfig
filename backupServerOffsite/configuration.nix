@@ -54,6 +54,16 @@
         "8.8.8.8"
       ];
     };
+    #direct p2p ethernet link to JuliansPC. Only used to reach each other, so no gateway (no internet access through it).
+    #It is needed to send WOL packets to JuliansPC and to serve JuliansPC the tang server (for ssd decryption) and ssh, even without wifi
+    networks."10-enp0" = {
+      name = "enp0*";
+      DHCP = "no";
+      address = [
+        "10.100.0.1/31"
+      ];
+      #deliberately no gateway and no dns, see comment above
+    };
   };
 
   myModules.nebula."serverNetwork".unsafeRoutes."wlp1s0" = [ "192.168.0.0/24" ];
