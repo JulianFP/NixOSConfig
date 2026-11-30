@@ -160,6 +160,7 @@
             (import ./generic/overlays/desktop-unstables.nix {
               inherit inputs permittedUnfreePackages permittedInsecurePackages;
             })
+            (import ./generic/overlays/gamescope_niceness.nix)
           ];
           stateVersion = "25.05";
         };

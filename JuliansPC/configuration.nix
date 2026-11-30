@@ -9,6 +9,7 @@
   imports = [
     ./hardware-configuration.nix # Include the results of the hardware scan.
     ../generic/ssh.nix
+    ./steamos.nix
   ];
 
   # -- Networking --
