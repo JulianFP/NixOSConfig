@@ -3,20 +3,20 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
     lanzaboote.url = "github:nix-community/lanzaboote";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     nixvim.url = "github:nix-community/nixvim";
-    nixvim-stable.url = "github:nix-community/nixvim/nixos-26.05";
+    nixvim-stable.url = "github:nix-community/nixvim/nixos-26.11";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager-stable = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
-    stylix.url = "github:nix-community/stylix/release-26.05";
+    stylix.url = "github:nix-community/stylix/release-26.11";
     nur.url = "github:nix-community/NUR";
     disko = {
       url = "github:nix-community/disko";
@@ -38,7 +38,7 @@
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    simple-nixos-mailserver.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.05";
+    simple-nixos-mailserver.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.11";
   };
 
   outputs =
@@ -109,14 +109,16 @@
             "vista-fonts"
             "xone-dongle-firmware"
             "discord"
-            "guilded"
+            "discord-unwrapped"
+            "firefox-esr-140-bin-unwrapped" # needed by zotero
             "spotify"
+            "intellij-idea"
             "zoom"
-            "idea"
             "slack"
           ];
           permittedInsecurePackages = [
             "electron-39.8.10" # needed by logseq
+            "firefox-esr-140-bin-unwrapped-140.17.0esr" # needed by zotero
           ];
           overlays = [
             nur.overlays.default
@@ -141,18 +143,20 @@
           permittedUnfreePackages = [
             "steam"
             "steam-unwrapped"
-            "rsi-launcher"
-            "rsi-installer"
             "corefonts"
             "vista-fonts"
             "xone-dongle-firmware"
             "discord"
-            "guilded"
+            "discord-unwrapped"
+            "firefox-esr-140-bin-unwrapped" # needed by zotero
             "spotify"
-            "idea"
+            "intellij-idea"
+            "rsi-launcher"
+            "rsi-installer"
           ];
           permittedInsecurePackages = [
             "electron-39.8.10" # needed by logseq
+            "firefox-esr-140-bin-unwrapped-140.17.0esr" # needed by zotero
           ];
           overlays = [
             nur.overlays.default

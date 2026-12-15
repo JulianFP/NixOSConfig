@@ -74,6 +74,12 @@ in
       "${pkgs.libfido2}/bin/fido2-assert"
       "${pkgs.libfido2}/bin/fido2-token"
       (lib.getLib pkgs.pcsclite)
+      # Workaround for https://github.com/NixOS/nixpkgs/issues/597540
+      # (clevis 24 needs these two tools for PCR-bound tpm2 tokens, but the
+      # nixos-26.11 module only ships the four tpm2 binaries that clevis 22 needed).
+      # Can be removed once the fix (nixpkgs PR #601558) is backported to 26.11.
+      "${pkgs.tpm2-tools}/bin/tpm2_startauthsession"
+      "${pkgs.tpm2-tools}/bin/tpm2_policypcr"
     ];
   };
 
@@ -141,7 +147,6 @@ in
   systemd.sleep.settings.Sleep.HibernateDelaySec = lib.mkIf (!withTangFallback) "1h30min";
 
   boot.initrd.systemd = {
-    enable = true;
     mounts = lib.mkForce (
       builtins.map (
         x: x // { where = builtins.replaceStrings [ "/sysroot" ] [ "/sysroot/root" ] x.where; }

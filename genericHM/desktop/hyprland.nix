@@ -34,6 +34,13 @@ in
     enable = true;
     configType = "lua";
 
+    # Don't let HM manage hyprland-session.target: uwsm owns
+    # graphical-session.target and the HM integration's stop/start hooks tear
+    # the uwsm session down seconds after login
+    # (https://github.com/hyprwm/Hyprland/discussions/16400). Hyprland still
+    # exports WAYLAND_DISPLAY etc. itself, which is all uwsm needs.
+    systemd.enable = false;
+
     settings =
       let
         mainMod = "SUPER";

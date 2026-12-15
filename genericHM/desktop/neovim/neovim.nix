@@ -203,7 +203,7 @@
       #LaTeX support
       vimtex = {
         enable = true;
-        texlivePackage = pkgs.texlive.combined.scheme-full;
+        texlivePackage = pkgs.texliveFull;
       };
 
       #file browser/switcher

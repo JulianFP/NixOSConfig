@@ -147,7 +147,7 @@ in
             ca = config.sops.secrets."nebula/ca.crt".path;
             key = config.sops.secrets."nebula/${netCfg.installHostName}.key".path;
             cert = config.sops.secrets."nebula/${netCfg.installHostName}.crt".path;
-            tun.device = "neb-${netName}"; # shorter interface names
+            tun.device = builtins.substring 0 15 "neb-${netName}"; # shorter interface names
             listen = {
               host = if netCfg.enableIPv6 then "[::]" else "0.0.0.0";
               port = netCfg.port;
