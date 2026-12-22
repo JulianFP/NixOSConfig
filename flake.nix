@@ -3,20 +3,20 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-26.11";
     lanzaboote.url = "github:nix-community/lanzaboote";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     nixvim.url = "github:nix-community/nixvim";
-    nixvim-stable.url = "github:nix-community/nixvim/nixos-26.05";
+    nixvim-stable.url = "github:nix-community/nixvim/nixos-26.11";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager-stable = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
-    stylix.url = "github:nix-community/stylix/release-26.05";
+    stylix.url = "github:nix-community/stylix/release-26.11";
     nur.url = "github:nix-community/NUR";
     disko = {
       url = "github:nix-community/disko";
@@ -38,7 +38,7 @@
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    simple-nixos-mailserver.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.05";
+    simple-nixos-mailserver.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.11";
   };
 
   outputs =
@@ -72,6 +72,7 @@
         - boot (0,1 or 2): Whether grub (0), systemd-boot (1) or lanzaboote for secureboot (2) should be used. Default: 0
         - hasOwnModule (bool): Whether a module ./<hostName>/configuration.nix exists and should be included. Default: true
         - homeManager (bool): Whether homeManager should be activated (by including ./generic/commonHM.nix). This also includes the HM-module ./genericHM/shell.nix for the root user. Default: true
+        - storageOptimised (bool): Whether the system closure should be shrunk for storage constrained hosts (see generic/storageOptimised.nix). Default: false
         - systemModules (list of paths): List of system modules that should be included in addition to what gets included automatically. Default: []
         - homeManagerModules (attribute set of lists of paths): home manager modules that should be included in addition to what gets included automatically. Each list in this attribute set is for one user (where the names/keys are the user names). Default: {}
         - permittedUnfreePackages (list of strings): List of package names of packages with an unfree license that should be allowed on that system. Default: []
@@ -109,14 +110,16 @@
             "vista-fonts"
             "xone-dongle-firmware"
             "discord"
-            "guilded"
+            "discord-unwrapped"
+            "firefox-esr-140-bin-unwrapped" # needed by zotero
             "spotify"
+            "intellij-idea"
             "zoom"
-            "idea"
             "slack"
           ];
           permittedInsecurePackages = [
             "electron-39.8.10" # needed by logseq
+            "firefox-esr-140-bin-unwrapped-140.17.0esr" # needed by zotero
           ];
           overlays = [
             nur.overlays.default
@@ -141,18 +144,20 @@
           permittedUnfreePackages = [
             "steam"
             "steam-unwrapped"
-            "rsi-launcher"
-            "rsi-installer"
             "corefonts"
             "vista-fonts"
             "xone-dongle-firmware"
             "discord"
-            "guilded"
+            "discord-unwrapped"
+            "firefox-esr-140-bin-unwrapped" # needed by zotero
             "spotify"
-            "idea"
+            "intellij-idea"
+            "rsi-launcher"
+            "rsi-installer"
           ];
           permittedInsecurePackages = [
             "electron-39.8.10" # needed by logseq
+            "firefox-esr-140-bin-unwrapped-140.17.0esr" # needed by zotero
           ];
           overlays = [
             nur.overlays.default
@@ -190,6 +195,8 @@
         };
         "IonosVPS" = {
           server = true;
+          #only 10GB of storage
+          storageOptimised = true;
           systemModules = [
             ./generic/ssh-sops-key.nix
             ./generic/wireguard.nix
@@ -201,6 +208,8 @@
         };
         "IonosVPS2" = {
           server = true;
+          #only 10GB of storage
+          storageOptimised = true;
           stateVersion = "25.05";
         };
         "backupServer" = {

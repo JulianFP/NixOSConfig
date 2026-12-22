@@ -11,6 +11,7 @@
   boot,
   hasOwnModule,
   homeManager,
+  storageOptimised,
   systemModules,
   homeManagerModules,
   args,
@@ -60,6 +61,7 @@ in
   )
   ++ lib.lists.optional (boot != 0) (if (boot == 2) then ../lanzaboote.nix else ../systemd-boot.nix)
   ++ lib.lists.optional nebula ../nebula.nix
+  ++ lib.lists.optional storageOptimised ../storageOptimised.nix
   ++ lib.lists.optional homeManager ../commonHM.nix
   ++ lib.lists.optional hasOwnModule ../../${hostName}/configuration.nix
   ++ systemModules;
@@ -69,6 +71,7 @@ in
       inputs
       self
       stable
+      storageOptimised
       ;
   }
   // lib.optionalAttrs (proxmoxVmID != null) {
@@ -81,7 +84,11 @@ in
         name: value: value ++ (lib.attrsets.attrByPath [ name ] [ ] homeManagerModules)
       ) defaultHomeManagerModules);
     homeManagerExtraSpecialArgs = {
-      inherit hostName stable;
+      inherit
+        hostName
+        stable
+        storageOptimised
+        ;
     }
     // (builtins.removeAttrs inputs [
       "nixpkgs"

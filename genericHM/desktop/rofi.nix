@@ -92,6 +92,6 @@
         };
       };
 
-    terminal = "${pkgs.alacritty}/bin/alacritty";
+    settings.terminal = "${pkgs.alacritty}/bin/alacritty";
   };
 }

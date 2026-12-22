@@ -13,11 +13,6 @@ let
 in
 {
   #setup sops secrets for nextcloud
-  sops.secrets."nextcloud/adminPass" = {
-    mode = "0440";
-    owner = "nextcloud";
-    sopsFile = ../../secrets/${hostName}/nextcloud.yaml;
-  };
   sops.secrets."nextcloud/secrets.json" = {
     mode = "0440";
     owner = "nextcloud";
@@ -32,10 +27,8 @@ in
     home = "/persist/backMeUp/nextcloud";
     datadir = "/mnt/cloudData/nextcloud";
     hostName = if hostName == "Nextcloud" then "partanengroup.de" else "test.partanengroup.de";
-    package = pkgs.nextcloud33;
+    package = pkgs.nextcloud35;
     secretFile = config.sops.secrets."nextcloud/secrets.json".path;
-    config.adminuser = "admin";
-    config.adminpassFile = config.sops.secrets."nextcloud/adminPass".path;
 
     #setup database
     database.createLocally = true;
@@ -148,6 +141,15 @@ in
       KillMode = "process";
       ExecStart = config.sops.templates."nextcloud-oidc-setup-script".path;
     };
+  };
+
+  #MariaDB tuning (created via services.nextcloud.database.createLocally)
+  services.mysql.settings.mysqld = {
+    # recommended by Nextcloud admin overview (default 100M is too small)
+    innodb_log_file_size = "256M";
+    # diagnostics recommended by Nextcloud admin overview (notice-level hints)
+    slow_query_log = "ON";
+    long_query_time = "2";
   };
 
   services.mysqlBackup = {

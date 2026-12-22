@@ -63,12 +63,14 @@ in
     freetube
     spotdl
     gst_all_1.gstreamer
-    gst_all_1.gst-vaapi
+    gst_all_1.gst-plugins-base
+    gst_all_1.gst-plugins-good
+    gst_all_1.gst-plugins-bad
     qpwgraph
 
     # Development
     #note: texlive (latex) is also installed in neovim config
-    texlive.combined.scheme-full
+    texliveFull
     typst
     lyx
     gcc
@@ -78,7 +80,7 @@ in
     rustup
     arduino-ide
     (python3.withPackages python-packages)
-    jetbrains.idea
+    intellij-idea
 
     # Gaming
     wineWow64Packages.stagingFull

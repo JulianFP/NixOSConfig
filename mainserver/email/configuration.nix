@@ -12,7 +12,7 @@ let
 in
 {
   imports = [
-    inputs.simple-nixos-mailserver.nixosModule
+    inputs.simple-nixos-mailserver.nixosModules.default
   ];
 
   #ACME with DNS challenge
@@ -39,6 +39,11 @@ in
     owner = config.services.postfix.user;
     group = config.services.dovecot2.settings.default_internal_group;
   };
+  #use the unbound resolver of the host machine for DNS (assertion of simple-nixos-mailserver)
+  networking.nameservers = [ "10.42.42.1" ];
+  #no silent fallback to public resolvers (e.g. if the host's unbound is temporarily unreachable)
+  services.resolved.settings.Resolve.FallbackDNS = [ ];
+
   mailserver = {
     enable = true;
     stateVersion = 4;

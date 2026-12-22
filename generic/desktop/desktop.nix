@@ -60,7 +60,6 @@
       alsa.enable = true;
       alsa.support32Bit = true;
       pulse.enable = true;
-      jack.enable = true;
       wireplumber = {
         enable = true;
         #pipewire wireplumber bluetooth setup
@@ -271,7 +270,7 @@
   systemd = {
     #this makes shutdowns and reboots quicker by not waiting nearly as long for services to stop (90s -> 5s)
     settings.Manager.DefaultTimeoutStopSec = "5s";
-    user.extraConfig = "DefaultTimeoutStopSec=5s";
+    user.settings.Manager.DefaultTimeoutStopSec = "5s";
 
     #workaround until https://github.com/nix-community/impermanence/issues/229 is fixed
     suppressedSystemUnits = [ "systemd-machine-id-commit.service" ];
