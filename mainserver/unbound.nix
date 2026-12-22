@@ -88,18 +88,10 @@ in
             include = [ "${blocklistLocalZones}" ];
           };
 
-        forward-zone = [
-          {
-            name = ".";
-            forward-addr = [
-              "1.1.1.1@853#cloudflare-dns.com"
-              "1.0.0.1@853#cloudflare-dns.com"
-              "2606:4700:4700::1111@853#cloudflare-dns.com"
-              "2606:4700:4700::1001@853#cloudflare-dns.com"
-            ];
-            forward-tls-upstream = true;
-          }
-        ];
+        #full recursion instead of forwarding: DNSSEC validation is done
+        #locally anyway (root trust anchor), and DNSBLs like Spamhaus refuse
+        #queries from public resolvers (e.g. Cloudflare), which breaks
+        #rspamd's DNSBL lookups for the mailserver container
 
         #for prometheus exporter
         remote-control = {

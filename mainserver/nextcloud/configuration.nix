@@ -13,11 +13,6 @@ let
 in
 {
   #setup sops secrets for nextcloud
-  sops.secrets."nextcloud/adminPass" = {
-    mode = "0440";
-    owner = "nextcloud";
-    sopsFile = ../../secrets/${hostName}/nextcloud.yaml;
-  };
   sops.secrets."nextcloud/secrets.json" = {
     mode = "0440";
     owner = "nextcloud";
@@ -34,8 +29,6 @@ in
     hostName = if hostName == "Nextcloud" then "partanengroup.de" else "test.partanengroup.de";
     package = pkgs.nextcloud33;
     secretFile = config.sops.secrets."nextcloud/secrets.json".path;
-    config.adminuser = "admin";
-    config.adminpassFile = config.sops.secrets."nextcloud/adminPass".path;
 
     #setup database
     database.createLocally = true;
