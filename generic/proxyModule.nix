@@ -118,7 +118,7 @@ in
         enable = true;
         package = pkgs.caddy.withPlugins {
           plugins = [ "github.com/pberkel/caddy-storage-redis@v1.9.0" ];
-          hash = "sha256-ZzuvLHv/m2KpkLE5WyE5MYj8vcrU8ia4Kducz9q3oF8=";
+          hash = "sha256-xrRen/SeR+Zc7n7KH+QXzFwnIAlDIovtNLY254v6n1E="; # codespell:ignore
         };
         dataDir = "/persist/caddy";
         logDir = "/persist/caddy-log";
