@@ -27,7 +27,7 @@ in
     home = "/persist/backMeUp/nextcloud";
     datadir = "/mnt/cloudData/nextcloud";
     hostName = if hostName == "Nextcloud" then "partanengroup.de" else "test.partanengroup.de";
-    package = pkgs.nextcloud33;
+    package = pkgs.nextcloud34;
     secretFile = config.sops.secrets."nextcloud/secrets.json".path;
 
     #setup database
