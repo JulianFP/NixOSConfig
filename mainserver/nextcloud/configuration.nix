@@ -27,7 +27,7 @@ in
     home = "/persist/backMeUp/nextcloud";
     datadir = "/mnt/cloudData/nextcloud";
     hostName = if hostName == "Nextcloud" then "partanengroup.de" else "test.partanengroup.de";
-    package = pkgs.nextcloud34;
+    package = pkgs.nextcloud35;
     secretFile = config.sops.secrets."nextcloud/secrets.json".path;
 
     #setup database
@@ -141,6 +141,15 @@ in
       KillMode = "process";
       ExecStart = config.sops.templates."nextcloud-oidc-setup-script".path;
     };
+  };
+
+  #MariaDB tuning (created via services.nextcloud.database.createLocally)
+  services.mysql.settings.mysqld = {
+    # recommended by Nextcloud admin overview (default 100M is too small)
+    innodb_log_file_size = "256M";
+    # diagnostics recommended by Nextcloud admin overview (notice-level hints)
+    slow_query_log = "ON";
+    long_query_time = "2";
   };
 
   services.mysqlBackup = {
