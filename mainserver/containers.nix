@@ -231,6 +231,12 @@
             hostPath = "/persist/backMeUp/Kanidm";
             isReadOnly = false;
           };
+          # persistent storage for the kanidm-mail-sender config (API token);
+          # the container itself is ephemeral
+          "/var/lib/kanidm-mail-sender" = {
+            hostPath = "/persist/backMeUp/Kanidm/mail-sender";
+            isReadOnly = false;
+          };
         };
         additionalSpecialArgs.trustedProxyIP = config.myModules.nebula."serverNetwork".ipMap.IonosVPS;
         config = ./kanidm/configuration.nix;
