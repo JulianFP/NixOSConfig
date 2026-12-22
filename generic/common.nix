@@ -4,6 +4,8 @@
   pkgs,
   lib,
   hostName,
+  #set to true on storage constrained hosts to use gitMinimal instead of the full git package
+  storageOptimised ? false,
   ...
 }:
 
@@ -32,7 +34,7 @@
   environment.systemPackages = with pkgs; [
     neovim
     wget
-    git
+    (if storageOptimised then gitMinimal else git)
   ];
 
   #zsh completion for system packages

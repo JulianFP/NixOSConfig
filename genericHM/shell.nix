@@ -2,12 +2,15 @@
   config,
   osConfig,
   lib,
+  pkgs,
+  #set to true on storage constrained hosts to use gitMinimal and not include nixvim
+  storageOptimised ? false,
   ...
 }:
 
 # config for some shell stuff shared by julian and root user of JuliansFramework
 {
-  imports = [ ./commonNeovim.nix ];
+  imports = [ ] ++ lib.optionals (!storageOptimised) [ ./commonNeovim.nix ];
 
   #zsh
   programs.zsh = {
@@ -95,6 +98,7 @@
   # git
   programs.git = {
     enable = true;
+    package = if storageOptimised then pkgs.gitMinimal else pkgs.git;
     #a lot of this is stolen from this great blog post: https://blog.gitbutler.com/how-git-core-devs-configure-git/
     settings = {
       user = {

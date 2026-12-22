@@ -12,6 +12,7 @@
   boot ? 0,
   hasOwnModule ? true,
   homeManager ? true,
+  storageOptimised ? false,
   systemModules ? [ ],
   homeManagerModules ? { },
   permittedUnfreePackages ? [ ],
@@ -49,6 +50,7 @@ in
     boot
     hasOwnModule
     homeManager
+    storageOptimised
     systemModules
     homeManagerModules
     args

@@ -72,6 +72,7 @@
         - boot (0,1 or 2): Whether grub (0), systemd-boot (1) or lanzaboote for secureboot (2) should be used. Default: 0
         - hasOwnModule (bool): Whether a module ./<hostName>/configuration.nix exists and should be included. Default: true
         - homeManager (bool): Whether homeManager should be activated (by including ./generic/commonHM.nix). This also includes the HM-module ./genericHM/shell.nix for the root user. Default: true
+        - storageOptimised (bool): Whether the system closure should be shrunk for storage constrained hosts (see generic/storageOptimised.nix). Default: false
         - systemModules (list of paths): List of system modules that should be included in addition to what gets included automatically. Default: []
         - homeManagerModules (attribute set of lists of paths): home manager modules that should be included in addition to what gets included automatically. Each list in this attribute set is for one user (where the names/keys are the user names). Default: {}
         - permittedUnfreePackages (list of strings): List of package names of packages with an unfree license that should be allowed on that system. Default: []
@@ -194,6 +195,8 @@
         };
         "IonosVPS" = {
           server = true;
+          #only 10GB of storage
+          storageOptimised = true;
           systemModules = [
             ./generic/ssh-sops-key.nix
             ./generic/wireguard.nix
@@ -205,6 +208,8 @@
         };
         "IonosVPS2" = {
           server = true;
+          #only 10GB of storage
+          storageOptimised = true;
           stateVersion = "25.05";
         };
         "backupServer" = {

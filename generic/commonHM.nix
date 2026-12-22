@@ -2,9 +2,12 @@
   config,
   pkgs,
   inputs,
+  lib,
   homeManagerModules,
   homeManagerExtraSpecialArgs,
   stable,
+  #set to true on storage constrained hosts to not include nixvim in the home-manager environment
+  storageOptimised ? false,
   ...
 }:
 
@@ -42,7 +45,7 @@
       the following will change the users to attribute sets with home manager config
     */
     users = builtins.mapAttrs (userName: modules: {
-      imports = modules ++ [ inputs.nixvim.homeModules.nixvim ];
+      imports = modules ++ lib.optionals (!storageOptimised) [ inputs.nixvim.homeModules.nixvim ];
 
       home.username = userName;
       home.homeDirectory = if userName == "root" then "/root" else "/home/${userName}";
